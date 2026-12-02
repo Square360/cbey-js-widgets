@@ -476,7 +476,7 @@
 {:else}
   <Masthead
     title={config.title || DEFAULT_TITLE}
-    intro={config.intro || DEFAULT_INTRO}
+    intro={config.intro ?? DEFAULT_INTRO}
     {countText}
     {pathCount}
     updated={updatedText}

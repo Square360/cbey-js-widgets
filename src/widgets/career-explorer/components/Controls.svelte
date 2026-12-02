@@ -77,6 +77,6 @@
         </button>
       {/if}
     {/each}
-    <span class="toggle-hint">click a type to focus it</span>
+    <span class="toggle-hint">click a type to filter</span>
   </div>
 </div>
