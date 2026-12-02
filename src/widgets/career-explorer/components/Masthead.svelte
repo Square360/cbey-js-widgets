@@ -26,12 +26,14 @@
 -->
 <div class="masthead">
   <h2 class="ce-title">{title}</h2>
-  <p class="page-sub">
-    {intro}
-    <span class="count-pill">{countText}</span>
-    across {pathCount} career paths — filter by cell, row, column, or organization
-    type to learn more about the alumni.
-  </p>
+  {#if intro !== ''}
+    <p class="page-sub">
+      {intro}
+      <span class="count-pill">{countText}</span>
+      across {pathCount} career paths — filter by cell, row, column, or organization
+      type to learn more about the alumni.
+    </p>
+  {/if}
   {#if updated}
     <p class="updated">{updated}</p>
   {/if}

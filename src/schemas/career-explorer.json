@@ -20,7 +20,7 @@
     },
     "intro": {
       "type": "string",
-      "description": "Overrides the lead sentence of the standfirst. The live alumni count and the \"across N career paths\" clause that follow it are generated from the data and are not editable.",
+      "description": "Overrides the lead sentence of the standfirst. The live alumni count and the \"across N career paths\" clause that follow it are generated from the data and are not editable. Set to an empty string to hide the whole standfirst, count and clause included.",
       "maxLength": 400
     },
     "lastUpdated": {

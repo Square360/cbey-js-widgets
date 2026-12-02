@@ -213,6 +213,30 @@ describe('matrix render', () => {
   });
 });
 
+describe('masthead copy (YCBE-980)', () => {
+  it('shows the configured title in place of the default', async () => {
+    await mountWidget({ endpoint: ENDPOINT, title: 'Yale Social Impact Career Wayfinder' });
+    expect(q('.ce-title')!.textContent).toBe('Yale Social Impact Career Wayfinder');
+  });
+
+  it('keeps the default standfirst when intro is unset', async () => {
+    await mountWidget();
+    expect(q('.page-sub')!.textContent).toContain('Every dot is a real Yale alum');
+  });
+
+  it('hides the whole standfirst, count included, when intro is an empty string', async () => {
+    await mountWidget({ endpoint: ENDPOINT, intro: '' });
+    expect(q('.page-sub')).toBeNull();
+    expect(q('.count-pill')).toBeNull();
+    expect(q('.ce-title')).not.toBeNull();
+  });
+
+  it('tells the reader an organization type filters', async () => {
+    await mountWidget();
+    expect(q('.toggle-hint')!.textContent).toBe('click a type to filter');
+  });
+});
+
 describe('filtering', () => {
   it('filters by name', async () => {
     await mountWidget();
